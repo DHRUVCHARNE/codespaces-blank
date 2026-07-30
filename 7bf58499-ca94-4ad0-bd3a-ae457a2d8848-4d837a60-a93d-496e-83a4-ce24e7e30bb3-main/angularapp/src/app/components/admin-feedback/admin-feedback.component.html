@@ -1,0 +1,216 @@
+<div class="feedback-page">
+
+    <div class="container py-5">
+
+        <!-- Header -->
+
+        <div class="page-header">
+
+            <div>
+                <h1 class="page-title">
+                    💬 Customer Feedback Dashboard
+                </h1>
+
+                <p class="page-subtitle">
+                    Analyze customer experiences and reviews
+                </p>
+            </div>
+
+        </div>
+
+        <!-- Statistics -->
+
+        <div class="stats-grid">
+
+            <div class="stats-card primary">
+
+                <h2>{{ feedbacks.length }}</h2>
+
+                <p>Total Feedbacks</p>
+
+            </div>
+
+            <div class="stats-card success">
+
+                <h2>{{ averageRating }}</h2>
+
+                <p>Average Rating</p>
+
+            </div>
+
+            <div class="stats-card warning">
+
+                <h2>{{ fiveStarCount }}</h2>
+
+                <p>5 Star Reviews</p>
+
+            </div>
+
+        </div>
+
+        <!-- Toolbar -->
+
+        <div class="toolbar">
+
+            <div class="search-box">
+
+                <span>🔍</span>
+
+                <input
+                    type="text"
+                    placeholder="Search feedback, order id or user id..."
+                    [(ngModel)]="searchTerm"
+                    (input)="applyFilters()">
+
+            </div>
+
+            <select
+                [(ngModel)]="selectedRating"
+                (change)="applyFilters()">
+
+                <option value="all">All Ratings</option>
+                <option value="5">★★★★★</option>
+                <option value="4">★★★★☆</option>
+                <option value="3">★★★☆☆</option>
+                <option value="2">★★☆☆☆</option>
+                <option value="1">★☆☆☆☆</option>
+
+            </select>
+
+            <select
+                [(ngModel)]="sortOption"
+                (change)="applyFilters()">
+
+                <option value="newest">Newest First</option>
+                <option value="oldest">Oldest First</option>
+                <option value="highest">Highest Rated</option>
+                <option value="lowest">Lowest Rated</option>
+
+            </select>
+
+        </div>
+
+        <!-- Loading -->
+
+        <div *ngIf="loading" class="loading-container">
+
+            <div class="spinner-border text-primary"></div>
+
+            <p class="mt-3">
+                Loading feedback...
+            </p>
+
+        </div>
+
+        <!-- Empty -->
+
+        <div
+            *ngIf="!loading && filteredFeedbacks.length === 0"
+            class="empty-state">
+
+            <div class="empty-icon">
+                💬
+            </div>
+
+            <h4>No Feedback Found</h4>
+
+            <p>
+                No feedback matches the selected filters.
+            </p>
+
+        </div>
+
+        <!-- Cards -->
+
+        <div
+            *ngIf="!loading && filteredFeedbacks.length > 0"
+            class="row g-4">
+
+            <div
+                class="col-lg-6"
+                *ngFor="let feedback of filteredFeedbacks">
+
+                <div class="feedback-card">
+
+                    <div class="top-strip"></div>
+
+                    <div class="feedback-top">
+
+                        <div class="user-section">
+
+                            <div class="avatar">
+                                {{ feedback.userId }}
+                            </div>
+
+                            <div>
+
+                                <h6>
+                                    User #{{ feedback.userId }}
+                                </h6>
+
+                                <small>
+                                    Order #{{ feedback.orderId }}
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                        <div
+                            class="feedback-badge"
+                            [ngClass]="{
+                             'excellent': feedback.rating >= 4,
+                             'good': feedback.rating == 3,
+                             'poor': feedback.rating <= 2
+                            }">
+
+                            {{
+                              getRatingLabel(feedback.rating)
+                            }}
+
+                        </div>
+
+                    </div>
+
+                    <div class="rating-stars">
+
+                        <span
+                            *ngFor="let star of [1,2,3,4,5]"
+                            [class.active]="star <= feedback.rating">
+
+                            ★
+
+                        </span>
+
+                        <span class="rating-number">
+                            {{ feedback.rating }}/5
+                        </span>
+
+                    </div>
+
+                    <div class="feedback-content">
+
+                        "{{ feedback.feedbackText }}"
+
+                    </div>
+
+                    <div class="feedback-footer">
+
+                        <span class="date">
+
+                            📅
+                            {{ feedback.date | date:'medium' }}
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

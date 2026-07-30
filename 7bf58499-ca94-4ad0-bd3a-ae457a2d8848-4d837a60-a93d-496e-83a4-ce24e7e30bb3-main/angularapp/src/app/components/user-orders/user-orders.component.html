@@ -1,0 +1,132 @@
+<div class="orders-page">
+
+  <div class="page-header">
+
+    <div>
+      <p class="subtitle">Purchase History</p>
+      <h2>My Orders</h2>
+    </div>
+
+    <div class="order-count">
+      {{ orders.length }} Orders
+    </div>
+
+  </div>
+
+  <!-- Loading -->
+
+  <div class="skeleton-grid" *ngIf="loading">
+    <div class="skeleton-card" *ngFor="let item of [1,2,3,4,5,6]">
+      <div class="skeleton-line large"></div>
+      <div class="skeleton-line"></div>
+      <div class="skeleton-line"></div>
+    </div>
+  </div>
+
+  <!-- Empty -->
+
+  <div
+    class="empty-state"
+    *ngIf="!loading && orders.length === 0">
+
+    <div class="empty-icon">📦</div>
+
+    <h3>No Orders Yet</h3>
+
+    <p>You haven't placed any orders yet.</p>
+
+  </div>
+
+  <!-- Orders -->
+
+  <div
+    class="orders-grid"
+    *ngIf="!loading && orders.length">
+
+    <div
+      class="order-card"
+      *ngFor="let order of orders">
+
+      <div class="card-glow"></div>
+
+      <div class="order-header">
+
+        <div>
+          <div class="order-id">
+            #{{ order.id }}
+          </div>
+
+          <div class="order-date">
+            {{ order.orderDate | date:'MMM d, y' }}
+          </div>
+        </div>
+
+        <div
+          class="status-badge"
+          [ngClass]="{
+            'pending': order.status === 'Pending',
+            'completed': order.status === 'Delivered',
+            'cancelled': order.status === 'Cancelled'
+          }">
+
+          {{ order.status }}
+
+        </div>
+
+      </div>
+
+      <div
+        class="product-section"
+        *ngIf="order.orderItems?.length">
+
+        <div class="product-icon">
+          🎨
+        </div>
+
+        <div class="product-info">
+
+          <div class="product-name">
+            {{ order.orderItems[0]?.artSupply?.name }}
+          </div>
+
+          <div class="product-meta">
+            Qty:
+            {{ order.orderItems[0]?.quantity }}
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="order-footer">
+
+        <div>
+
+          <div class="amount-label">
+            Total Amount
+          </div>
+
+          <div class="amount">
+            ₹{{ order.totalAmount }}
+          </div>
+
+        </div>
+
+        <button
+          class="cancel-btn"
+          (click)="cancelOrder(order.id)"
+          *ngIf="order.status === 'Pending'">
+
+          Cancel
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

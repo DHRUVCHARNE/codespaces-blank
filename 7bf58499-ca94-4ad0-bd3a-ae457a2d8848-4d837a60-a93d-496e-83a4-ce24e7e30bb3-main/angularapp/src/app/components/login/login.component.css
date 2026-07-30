@@ -1,0 +1,373 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ==================================
+   BACKGROUND
+================================== */
+
+.login-wrapper {
+  min-height: 100vh;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  position: relative;
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      circle at top left,
+      rgba(255,255,255,.8),
+      transparent 35%
+    ),
+
+    radial-gradient(
+      circle at bottom right,
+      rgba(167,139,250,.35),
+      transparent 30%
+    ),
+
+    linear-gradient(
+      135deg,
+      #dbeafe,
+      #bfdbfe,
+      #c7d2fe
+    );
+}
+
+/* ==================================
+   WATERCOLOR SPLASH
+================================== */
+
+.watercolor-splash {
+  position: absolute;
+
+  width: 1200px;
+  height: 900px;
+
+  background-image:
+    url("/assets/images/Water.png");
+
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+
+  opacity: .50;
+
+  z-index: 1;
+}
+
+/* ==================================
+   BRUSH
+================================== */
+
+.brush-illustration {
+  position: absolute;
+
+  left: 5%;
+  bottom: 3%;
+
+  z-index: 2;
+
+  animation: brushFloat 7s ease-in-out infinite;
+}
+
+.brush-illustration img {
+  width: 280px;
+
+  opacity: .95;
+
+  transform: rotate(-18deg);
+}
+
+/* ==================================
+   SPARKLES
+================================== */
+
+.sparkle {
+  position: absolute;
+
+  width: 8px;
+  height: 8px;
+
+  border-radius: 50%;
+
+  background: white;
+
+  z-index: 3;
+
+  box-shadow:
+    0 0 15px white,
+    0 0 30px white;
+
+  animation: twinkle 3s infinite ease-in-out;
+}
+
+.sparkle-1 {
+  top: 18%;
+  left: 10%;
+}
+
+.sparkle-2 {
+  top: 12%;
+  right: 18%;
+}
+
+.sparkle-3 {
+  top: 35%;
+  right: 10%;
+}
+
+.sparkle-4 {
+  bottom: 20%;
+  left: 8%;
+}
+
+.sparkle-5 {
+  bottom: 15%;
+  right: 12%;
+}
+
+.sparkle-6 {
+  bottom: 8%;
+  left: 45%;
+}
+
+/* ==================================
+   GLASS CARD
+================================== */
+
+.login-card {
+  width: 100%;
+  max-width: 500px;
+
+  padding: 45px;
+
+  background:
+    rgba(255,255,255,.30);
+
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+
+  border: 1px solid rgba(255,255,255,.55);
+
+  border-radius: 30px;
+
+  box-shadow:
+    0 20px 60px rgba(0,0,0,.12);
+
+  position: relative;
+  z-index: 10;
+}
+
+/* ==================================
+   HEADER
+================================== */
+
+.logo-section {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.logo-section h1 {
+  color: #163a70;
+  font-size: 32px;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.logo-section p {
+  color: #4b5563;
+  font-size: 15px;
+}
+
+/* ==================================
+   FORM
+================================== */
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+
+  margin-bottom: 8px;
+
+  font-weight: 600;
+
+  color: #1f2937;
+}
+
+.form-group input {
+  width: 100%;
+  height: 56px;
+
+  padding: 0 18px;
+
+  background:
+    rgba(255,255,255,.70);
+
+  border:
+    1px solid rgba(255,255,255,.8);
+
+  border-radius: 16px;
+
+  font-size: 15px;
+
+  transition: .3s ease;
+}
+
+.form-group input:focus {
+  outline: none;
+
+  border-color: #60a5fa;
+
+  box-shadow:
+    0 0 0 4px rgba(96,165,250,.20);
+}
+
+/* ==================================
+   ERROR
+================================== */
+
+.validation-error {
+  margin-top: 8px;
+
+  color: #dc3545;
+  font-size: 13px;
+}
+
+.validation-error ul {
+  padding-left: 18px;
+  margin-top: 5px;
+}
+
+.api-error {
+  background: rgba(255,200,200,.85);
+
+  border-left: 4px solid #dc3545;
+
+  padding: 12px;
+
+  color: #dc3545;
+
+  margin-bottom: 20px;
+
+  border-radius: 8px;
+}
+
+/* ==================================
+   BUTTON
+================================== */
+
+.login-btn {
+  width: 100%;
+  height: 56px;
+
+  border: none;
+  border-radius: 16px;
+
+  color: white;
+
+  font-size: 16px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  background:
+    linear-gradient(
+      135deg,
+      #2563eb,
+      #4f46e5
+    );
+
+  transition: .3s ease;
+}
+
+.login-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 10px 30px rgba(37,99,235,.30);
+}
+
+.login-btn:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+/* ==================================
+   ANIMATIONS
+================================== */
+
+@keyframes brushFloat {
+
+  0%,100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes twinkle {
+
+  0%,100% {
+    opacity: .30;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.8);
+  }
+}
+
+/* ==================================
+   RESPONSIVE
+================================== */
+
+@media (max-width: 768px) {
+
+  .login-card {
+    padding: 30px;
+  }
+
+  .brush-illustration img {
+    width: 220px;
+  }
+
+  .logo-section h1 {
+    font-size: 26px;
+  }
+}
+
+@media (max-width: 576px) {
+
+  .brush-illustration {
+    display: none;
+  }
+
+  .sparkle {
+    display: none;
+  }
+
+  .login-card {
+    padding: 25px;
+  }
+
+  .logo-section h1 {
+    font-size: 24px;
+  }
+
+  .watercolor-splash {
+    width: 700px;
+    height: 700px;
+  }
+}

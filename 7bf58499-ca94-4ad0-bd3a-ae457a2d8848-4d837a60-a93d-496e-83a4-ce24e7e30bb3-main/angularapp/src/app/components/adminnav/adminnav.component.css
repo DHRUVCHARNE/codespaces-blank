@@ -1,0 +1,147 @@
+/* Navbar */
+
+.custom-navbar {
+  background: linear-gradient(135deg, #0d6efd, #3d8bfd);
+  padding: 12px 24px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Brand */
+
+.brand-logo {
+  color: white !important;
+  font-size: 1.4rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.3s ease;
+}
+
+.brand-logo:hover {
+  transform: scale(1.05);
+}
+
+/* Username */
+
+.user-badge {
+  display: flex;
+  align-items: center;
+  color: white;
+  gap: 10px;
+}
+
+.avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: white;
+  color: #0d6efd;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 700;
+}
+
+/* Nav Links */
+
+.nav-custom {
+  position: relative;
+  margin: 0 6px;
+  color: white !important;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.nav-custom:hover {
+  transform: translateY(-2px);
+}
+
+.nav-custom::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background: white;
+  transition: width 0.3s ease;
+}
+
+.nav-custom:hover::after,
+.active-link::after {
+  width: calc(100% - 16px);
+}
+
+.active-link {
+  font-weight: 600;
+}
+
+/* Dropdown */
+
+.custom-dropdown {
+  border: none;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  animation: dropIn 0.25s ease;
+}
+
+.custom-dropdown .dropdown-item {
+  padding: 10px 16px;
+  transition: all 0.25s ease;
+}
+
+.custom-dropdown .dropdown-item:hover {
+  background: #eef4ff;
+  color: #0d6efd;
+  padding-left: 22px;
+}
+
+@keyframes dropIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Logout */
+
+.logout-btn {
+  background: #dc3545;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 8px 18px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.logout-btn:hover {
+  background: #bb2d3b;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(220, 53, 69, 0.35);
+}
+
+/* Mobile */
+
+@media (max-width: 991px) {
+  .navbar-collapse {
+    margin-top: 12px;
+    background: rgba(255, 255, 255, 0.08);
+    padding: 15px;
+    border-radius: 12px;
+  }
+
+  .user-badge {
+    margin-bottom: 15px;
+  }
+
+  .logout-btn {
+    width: 100%;
+    margin-top: 10px;
+  }
+}

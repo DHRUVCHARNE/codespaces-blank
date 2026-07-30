@@ -1,0 +1,185 @@
+<div class="container py-5">
+
+  <div class="row justify-content-center">
+
+    <div class="col-lg-7">
+
+      <div class="feedback-card">
+
+        <div class="card-body p-4">
+
+          <div class="text-center mb-4">
+
+            <h2>Share Your Experience</h2>
+
+            <p class="subtitle">
+              Your feedback helps us improve our service
+            </p>
+
+          </div>
+
+          <!-- No Orders -->
+          <div *ngIf="!isLoadingOrders && orders.length === 0" class="empty-state">
+
+            <i class="bi bi-chat-heart"></i>
+
+            <h5>No Orders Available</h5>
+
+            <p>
+              All your eligible orders already have feedback.
+            </p>
+
+          </div>
+
+          <!-- Form -->
+          <form *ngIf="orders.length > 0" (ngSubmit)="submitFeedback()">
+
+            <!-- Order -->
+
+            <div class="mb-4">
+
+              <label class="form-label">
+                Select Order
+              </label>
+
+              <select class="form-select" [(ngModel)]="selectedOrderId" name="orderId">
+
+                <option [ngValue]="null">
+                  Choose an order
+                </option>
+
+                <option *ngFor="let order of orders" [ngValue]="order.id">
+
+                  Order #{{order.id}}
+
+                </option>
+
+              </select>
+
+            </div>
+
+            <!-- Rating -->
+
+            <div class="mb-4">
+
+              <label class="form-label">
+                Rate Your Experience
+              </label>
+
+              <div class="star-rating" (mouseleave)="clearHoverRating()">
+
+                <span *ngFor="let star of [1,2,3,4,5]" class="star" [class.active]="star <= (hoverRating || rating)"
+                  (mouseenter)="setHoverRating(star)" (click)="setRating(star)">
+
+                  ★
+
+                </span>
+
+              </div>
+
+              <div class="rating-text">
+                {{ ratingText }}
+              </div>
+
+              <small class="text-danger" *ngIf="submitted && rating === 0">
+
+                Please select a rating
+
+              </small>
+
+            </div>
+
+            <!-- Suggestions -->
+
+            <div class="mb-3">
+
+              <label class="form-label">
+                Quick Tags
+              </label>
+
+              <div class="suggestions">
+
+                <button type="button" class="chip" *ngFor="let suggestion of feedbackSuggestions"
+                  (click)="addSuggestion(suggestion)">
+
+                  {{suggestion}}
+
+                </button>
+
+              </div>
+
+            </div>
+
+            <!-- Feedback -->
+
+            <div class="mb-3">
+
+              <label class="form-label">
+                Feedback
+              </label>
+
+              <textarea rows="5" maxlength="500" class="form-control" [(ngModel)]="feedbackText" name="feedbackText"
+                placeholder="Tell us about your experience">
+              </textarea>
+
+              <div class="d-flex justify-content-between mt-2">
+
+                <small [ngClass]="{
+                    'text-danger':
+                    feedbackText.length < 20,
+                    'text-success':
+                    feedbackText.length >= 20
+                  }">
+
+                  {{feedbackStrength}}
+
+                </small>
+
+                <small>
+                  {{feedbackText.length}} / 500
+                </small>
+
+              </div>
+
+            </div>
+
+            <button class="btn submit-btn w-100" type="submit" [disabled]="!isFormValid || isSubmitting">
+
+              <span *ngIf="isSubmitting" class="spinner-border spinner-border-sm me-2">
+              </span>
+
+              {{ isSubmitting
+              ? 'Submitting...'
+              : 'Submit Feedback' }}
+
+            </button>
+
+          </form>
+
+          <!-- Success -->
+
+          <div *ngIf="showSuccessPopup" class="success-popup text-center">
+
+            <div class="success-icon">
+              ✓
+            </div>
+
+            <h5>
+              Feedback Submitted!
+            </h5>
+
+            <p>
+              Thank you for helping us improve.
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

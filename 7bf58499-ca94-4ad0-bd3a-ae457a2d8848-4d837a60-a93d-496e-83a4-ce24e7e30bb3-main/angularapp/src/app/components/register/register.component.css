@@ -1,0 +1,356 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+.register-wrapper{
+  min-height:100vh;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  padding:30px;
+
+  position:relative;
+  overflow:hidden;
+
+  background:
+  linear-gradient(
+    135deg,
+    #eef5ff,
+    #d6e7ff,
+    #c7d8ff
+  );
+}
+
+/* Decorative Blobs */
+
+.blob{
+  position:absolute;
+  border-radius:50%;
+  filter:blur(90px);
+}
+
+.blob-1{
+  width:300px;
+  height:300px;
+
+  top:10%;
+  left:5%;
+
+  background:#6ea8ff;
+  opacity:.25;
+}
+
+.blob-2{
+  width:350px;
+  height:350px;
+
+  right:5%;
+  bottom:5%;
+
+  background:#a855f7;
+  opacity:.2;
+}
+
+/* Card */
+
+.register-card{
+
+  width:100%;
+  max-width:720px;
+
+  padding:40px;
+
+  border-radius:30px;
+
+  background:
+  rgba(255,255,255,.35);
+
+  backdrop-filter:blur(20px);
+
+  border:
+  1px solid rgba(255,255,255,.4);
+
+  box-shadow:
+  0 20px 50px rgba(0,0,0,.12);
+
+  z-index:2;
+}
+
+/* Header */
+
+.register-header{
+  text-align:center;
+  margin-bottom:30px;
+}
+
+.register-icon{
+
+  width:80px;
+  height:80px;
+
+  margin:auto;
+
+  border-radius:50%;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  background:white;
+
+  font-size:34px;
+
+  box-shadow:
+  0 10px 25px rgba(0,0,0,.1);
+}
+
+.register-header h1{
+
+  margin-top:18px;
+
+  font-size:38px;
+
+  color:#102c78;
+}
+
+.register-header p{
+
+  margin-top:8px;
+
+  color:#64748b;
+
+  font-size:16px;
+}
+
+/* Grid */
+
+.form-grid{
+
+  display:grid;
+
+  grid-template-columns:
+  repeat(2,1fr);
+
+  gap:18px;
+}
+
+/* Form */
+
+.form-group{
+  margin-bottom:18px;
+}
+
+.form-group label{
+  display:block;
+  margin-bottom:8px;
+
+  color:#23376f;
+
+  font-weight:600;
+}
+
+.form-group input,
+.form-group select{
+
+  width:100%;
+
+  height:55px;
+
+  border:none;
+
+  border-radius:14px;
+
+  background:white;
+
+  padding:0 18px;
+
+  font-size:15px;
+
+  transition:.3s;
+}
+
+.form-group input:focus,
+.form-group select:focus{
+
+  outline:none;
+
+  box-shadow:
+  0 0 0 4px
+  rgba(59,130,246,.15);
+}
+
+/* Validation */
+
+.validation-error{
+  margin-top:8px;
+  color:#dc2626;
+  font-size:14px;
+}
+
+.success-text{
+  margin-top:8px;
+  color:#16a34a;
+  font-weight:600;
+}
+
+/* Alerts */
+
+.alert-error{
+
+  padding:12px;
+
+  border-radius:10px;
+
+  margin-bottom:15px;
+
+  background:#fee2e2;
+
+  color:#b91c1c;
+}
+
+.alert-success{
+
+  padding:12px;
+
+  border-radius:10px;
+
+  margin-bottom:15px;
+
+  background:#dcfce7;
+
+  color:#166534;
+}
+
+/* Button */
+
+.register-btn{
+
+  width:100%;
+
+  height:58px;
+
+  margin-top:18px;
+
+  border:none;
+
+  border-radius:14px;
+
+  cursor:pointer;
+
+  color:white;
+
+  font-weight:600;
+
+  font-size:17px;
+
+  background:
+  linear-gradient(
+    135deg,
+    #3b82f6,
+    #1d4ed8
+  );
+
+  transition:.3s;
+}
+
+.register-btn:hover:not(:disabled){
+
+  transform:translateY(-3px);
+
+  box-shadow:
+  0 12px 25px
+  rgba(37,99,235,.3);
+}
+
+.register-btn:disabled{
+  opacity:.6;
+  cursor:not-allowed;
+}
+
+/* Footer */
+
+.footer-link{
+
+  margin-top:20px;
+
+  text-align:center;
+
+  color:#64748b;
+}
+
+.footer-link a{
+
+  color:#2563eb;
+
+  font-weight:600;
+
+  text-decoration:none;
+}
+
+.footer-link a:hover{
+  text-decoration:underline;
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+  .form-grid{
+    grid-template-columns:1fr;
+  }
+
+  .register-card{
+    padding:25px;
+  }
+
+  .register-header h1{
+    font-size:30px;
+  }
+
+  
+
+}
+
+/* -------------------------
+   Validation States
+-------------------------- */
+
+.form-group input.ng-invalid.ng-touched,
+.form-group select.ng-invalid.ng-touched {
+
+  border: 2px solid #ef4444 !important;
+
+  box-shadow:
+    0 0 0 4px rgba(239, 68, 68, 0.15);
+}
+
+.form-group input.ng-valid.ng-touched,
+.form-group select.ng-valid.ng-touched {
+
+  border: 2px solid #22c55e !important;
+
+  box-shadow:
+    0 0 0 4px rgba(34, 197, 94, 0.15);
+}
+
+/* Error text */
+
+.validation-error {
+  margin-top: 8px;
+  color: #dc2626;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* Success text */
+
+.success-text {
+  margin-top: 8px;
+  color: #16a34a;
+  font-size: 13px;
+  font-weight: 600;
+}

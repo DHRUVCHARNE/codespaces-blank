@@ -1,0 +1,144 @@
+<div class="verify-page">
+
+    <div class="bg-shape bg-shape-1"></div>
+    <div class="bg-shape bg-shape-2"></div>
+  
+    <div class="verify-container">
+  
+      <!-- Left Side -->
+  
+      <div class="verify-info">
+  
+        <div class="info-icon">
+          📧
+        </div>
+  
+        <h1>Email Verification</h1>
+  
+        <p>
+          Complete your registration by verifying
+          your email address.
+        </p>
+  
+        <div class="progress-steps">
+  
+          <div class="step completed">
+            ✓ Registration Completed
+          </div>
+  
+          <div class="step completed">
+            ✓ OTP Sent Successfully
+          </div>
+  
+          <div class="step active">
+            ○ Verify Email
+          </div>
+  
+        </div>
+  
+        <div class="security-box">
+  
+          <h3>Security Notice</h3>
+  
+          <p>
+            Verification links and OTPs expire after
+            a limited time. Never share your OTP
+            with anyone.
+          </p>
+  
+        </div>
+  
+      </div>
+  
+      <!-- Right Side -->
+  
+      <div class="verify-card">
+  
+        <div class="otp-header">
+  
+          <div class="otp-icon">
+            ✉️
+          </div>
+  
+          <h2>Enter OTP</h2>
+  
+        </div>
+  
+        <div class="input-group">
+  
+          <label>Email Address</label>
+  
+          <input
+            type="email"
+            [(ngModel)]="model.email"
+            readonly>
+  
+        </div>
+  
+        <div class="input-group">
+  
+          <label>Verification Code</label>
+  
+          <input
+            type="text"
+            maxlength="6"
+            #otp="ngModel"
+            required
+            [(ngModel)]="model.otp"
+            placeholder="Enter 6 digit OTP">
+  
+        </div>
+  
+        <div
+          class="validation-error"
+          *ngIf="otp.invalid && otp.touched">
+  
+          Verification code is required.
+  
+        </div>
+  
+        <div
+          *ngIf="errorMessage"
+          class="alert error">
+  
+          {{errorMessage}}
+  
+        </div>
+  
+        <div
+          *ngIf="successMessage"
+          class="alert success">
+  
+          {{successMessage}}
+  
+        </div>
+  
+        <button
+          class="verify-btn"
+          [disabled]="loading"
+          (click)="verify()">
+  
+          {{ loading ? 'Verifying...' : 'Verify Email' }}
+  
+        </button>
+  
+        <button
+          class="resend-btn"
+          [disabled]="!canResend"
+          (click)="resendOtp()">
+  
+          <ng-container *ngIf="canResend">
+            Resend OTP
+          </ng-container>
+  
+          <ng-container *ngIf="!canResend">
+            Resend in {{countdown}}s
+          </ng-container>
+  
+        </button>
+  
+      </div>
+  
+    </div>
+  
+  </div>

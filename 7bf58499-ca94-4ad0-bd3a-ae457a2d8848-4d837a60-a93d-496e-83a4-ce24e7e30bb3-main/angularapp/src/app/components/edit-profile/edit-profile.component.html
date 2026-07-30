@@ -1,0 +1,167 @@
+<div class="profile-page">
+
+  <div class="profile-card">
+
+    <div class="profile-header">
+
+      <div class="profile-avatar-large" [style.background]="getAvatarColor()">
+
+        <img *ngIf="(imagePreview || imageUrl); else largeInitials" [src]="imagePreview || imageUrl"
+          class="avatar-large-img" alt="Profile">
+        <ng-template #largeInitials>
+          <span class="avatar-initial">
+            {{ getUserInitials() }}
+          </span>
+        </ng-template>
+
+        <div class="avatar-badge">
+          <i class="fas fa-camera"></i>
+        </div>
+
+      </div>
+      <h2>Edit Profile</h2>
+
+      <p>
+        Manage your account information and settings
+      </p>
+
+    </div>
+
+    <div class="success-alert" *ngIf="successMessage">
+
+      ✅ {{ successMessage }}
+
+    </div>
+
+    <div class="error-alert" *ngIf="errorMessage">
+
+      ⚠️ {{ errorMessage }}
+
+    </div>
+
+    <form #supplyForm="ngForm" [formGroup]="profileForm" (ngSubmit)="updateProfile()">
+
+      <!-- Username -->
+
+      <div class="input-group">
+
+        <label>Username</label>
+
+        <input type="text" class="modern-input readonly" formControlName="username" readonly>
+
+      </div>
+
+      <!-- Email -->
+
+      <div class="input-group">
+
+        <label>Email Address</label>
+
+        <input type="email" class="modern-input readonly" formControlName="email" readonly>
+
+      </div>
+
+      <!-- Mobile -->
+
+      <div class="input-group">
+
+        <label>Mobile Number</label>
+
+        <input type="tel" maxlength="10" class="modern-input" formControlName="mobileNumber"
+          (keypress)="allowOnlyNumbers($event)" placeholder="Enter mobile number">
+
+        <small class="validation-error" *ngIf="
+              profileForm.get('mobileNumber')?.touched &&
+              profileForm.get('mobileNumber')?.errors?.['required']
+            ">
+
+          Mobile number is required
+
+        </small>
+
+        <small class="validation-error" *ngIf="
+              profileForm.get('mobileNumber')?.touched &&
+              profileForm.get('mobileNumber')?.errors?.['pattern']
+            ">
+
+          Enter valid 10 digit mobile number
+
+        </small>
+
+      </div>
+
+      <!-- Password -->
+
+      <!-- <div class="input-group">
+  
+          <label>New Password</label>
+  
+          <input
+            type="password"
+            class="modern-input"
+            formControlName="password"
+            placeholder="Enter new password">
+  
+        </div>
+   -->
+      <!-- Confirm -->
+
+      <!-- <div class="input-group">
+  
+          <label>Confirm Password</label>
+  
+          <input
+            type="password"
+            class="modern-input"
+            formControlName="confirmPassword"
+            placeholder="Confirm new password">
+  
+        </div> -->
+
+      <!-- IMAGE -->
+      <div class="field">
+
+        <label>
+          Upload Image <span class="required">*</span>
+        </label>
+
+        <input type="file" class="upload-input" accept="image/*" (change)="onFileSelected($event)">
+
+        <small class="hint">
+          Supported formats: JPG, PNG, WEBP (Max 5MB)
+        </small>
+
+        <small class="error" *ngIf="!user.imageUrl && supplyForm.submitted">
+          Product image is required.
+        </small>
+
+        <div *ngIf="imagePreview" class="preview-card">
+
+          <img [src]="imagePreview" alt="Image Preview">
+
+          <div class="preview-success">
+            ✅ Image uploaded successfully
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <button type="submit" class="update-btn" [disabled]="loading">
+
+        <span *ngIf="!loading">
+          Update Profile
+        </span>
+
+        <span *ngIf="loading">
+          Updating...
+        </span>
+
+      </button>
+
+    </form>
+
+  </div>
+
+</div>

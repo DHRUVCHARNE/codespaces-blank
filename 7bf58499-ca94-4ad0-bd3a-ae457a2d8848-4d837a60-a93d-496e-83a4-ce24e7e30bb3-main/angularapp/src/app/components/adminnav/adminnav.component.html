@@ -1,0 +1,100 @@
+<nav class="navbar navbar-expand-lg custom-navbar">
+  <div class="container-fluid">
+
+    <a class="navbar-brand brand-logo" routerLink="/home">
+      🎨 Art Supply Store
+    </a>
+
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarNav"
+      aria-controls="navbarNav"
+      aria-expanded="false">
+
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div
+      class="collapse navbar-collapse justify-content-end"
+      id="navbarNav">
+
+      <div class="user-badge me-lg-4">
+        <div class="avatar">
+          {{ username?.charAt(0)?.toUpperCase() }}
+        </div>
+        <span>{{ username }}</span>
+      </div>
+
+      <ul class="navbar-nav align-items-lg-center">
+
+        <li class="nav-item">
+          <a
+            class="nav-link nav-custom"
+            routerLink="/home"
+            routerLinkActive="active-link">
+            Home
+          </a>
+        </li>
+
+        <li class="nav-item dropdown">
+
+          <a routerLink="/manage-art-supplies">
+
+            Art Supplies
+          </a>
+
+          <ul class="dropdown-menu custom-dropdown">
+            <li>
+              <a
+                class="dropdown-item"
+                routerLink="/admin/add-artsupply">
+                Add Art Supply
+              </a>
+            </li>
+
+            <li>
+              <a
+                class="dropdown-item"
+                routerLink="/admin/artsupplies">
+                Manage Art Supplies
+              </a>
+            </li>
+          </ul>
+
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link nav-custom"
+            routerLink="/admin/orders"
+            routerLinkActive="active-link">
+            Orders
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a
+            class="nav-link nav-custom"
+            routerLink="/admin/feedbacks"
+            routerLinkActive="active-link">
+            Feedbacks
+          </a>
+        </li>
+
+        <li class="nav-item ms-lg-3">
+          <button
+            class="btn logout-btn"
+            (click)="logout()">
+
+            Logout
+          </button>
+        </li>
+
+      </ul>
+
+    </div>
+
+  </div>
+</nav>

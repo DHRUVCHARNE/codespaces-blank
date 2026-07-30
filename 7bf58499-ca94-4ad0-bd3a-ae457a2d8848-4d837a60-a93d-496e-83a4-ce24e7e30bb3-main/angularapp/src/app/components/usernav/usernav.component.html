@@ -1,0 +1,43 @@
+<nav class="navbar">
+    <div class="nav-container">
+  
+      <div class="logo">
+        <a routerLink="/">🎨 Art Supplies</a>
+      </div>
+  
+      <ul class="nav-links">
+  
+        <!-- Guest User -->
+        <ng-container *ngIf="!isLoggedIn">
+          <li>
+            <a routerLink="/login" routerLinkActive="active">
+              Login
+            </a>
+          </li>
+  
+          <li>
+            <a routerLink="/register" routerLinkActive="active">
+              Register
+            </a>
+          </li>
+        </ng-container>
+  
+        <!-- Authenticated User -->
+        <ng-container *ngIf="isLoggedIn">
+          <li>
+            <a routerLink="/art-supplies" routerLinkActive="active">
+              Art Supplies
+            </a>
+          </li>
+  
+          <li>
+            <button class="logout-btn" (click)="logout()">
+              Logout
+            </button>
+          </li>
+        </ng-container>
+  
+      </ul>
+  
+    </div>
+  </nav>

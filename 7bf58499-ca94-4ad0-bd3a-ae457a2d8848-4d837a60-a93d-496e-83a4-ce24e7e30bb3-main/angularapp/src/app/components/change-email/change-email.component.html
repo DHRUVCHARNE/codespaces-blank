@@ -1,0 +1,23 @@
+<h2>Change Email</h2>
+
+<input
+  type="email"
+  [(ngModel)]="model.oldEmail"
+  placeholder="Current Email">
+
+<input
+  type="email"
+  [(ngModel)]="model.newEmail"
+  placeholder="New Email">
+
+<button (click)="changeEmail()">
+  Change Email
+</button>
+
+<p *ngIf="successMessage">
+  {{ successMessage }}
+</p>
+
+<p *ngIf="errorMessage">
+  {{ errorMessage }}
+</p>

@@ -1,0 +1,295 @@
+<nav class="canva-navbar" [class.navbar-hidden]="isNavbarHidden">
+
+  <div class="nav-wrapper">
+
+    <!-- LOGO -->
+
+    <a routerLink="/" class="logo">
+
+      🎨 Art Supply Store
+
+    </a>
+
+    <ul class="nav-menu">
+
+      <!-- =======================================
+           GUEST
+      ======================================== -->
+
+      <ng-container *ngIf="!jwtService.isLoggedIn()">
+
+        <li>
+          <a routerLink="/" routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: true }" class="nav-link">
+
+            Home
+
+          </a>
+        </li>
+
+        <li>
+          <a routerLink="/register" routerLinkActive="active-link" class="nav-link">
+
+            Register
+
+          </a>
+        </li>
+
+        <li>
+          <a routerLink="/login" class="btn-primary-nav">
+
+            Login
+
+          </a>
+        </li>
+
+      </ng-container>
+
+      <!-- =======================================
+           ADMIN
+      ======================================== -->
+
+      <ng-container *ngIf="jwtService.isLoggedIn() && jwtService.isAdmin()">
+
+        <li>
+          <a routerLink="/" routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: true }" class="nav-link">
+
+            Home
+
+          </a>
+        </li>
+
+        <!-- ART SUPPLY DROPDOWN -->
+
+        <li class="dropdown" (mouseenter)="isArtSupplyMenuOpen = true" (mouseleave)="isArtSupplyMenuOpen = false">
+
+          <span class="nav-link dropdown-trigger">
+
+            Art Supplies ▾
+
+          </span>
+
+          <ul class="dropdown-menu-custom" *ngIf="isArtSupplyMenuOpen">
+
+            <li>
+              <a routerLink="/add-art-supply" routerLinkActive="active-link">
+
+                Add Art Supply
+
+              </a>
+            </li>
+
+            <li>
+              <a routerLink="/manage-art-supplies" routerLinkActive="active-link">
+
+                Manage Art Supplies
+
+              </a>
+            </li>
+
+          </ul>
+
+        </li>
+
+        <li>
+          <a routerLink="/admin-orders" routerLinkActive="active-link" class="nav-link">
+
+            Orders
+
+          </a>
+        </li>
+
+        <li>
+          <a routerLink="/admin-feedback" routerLinkActive="active-link" class="nav-link">
+
+            Feedbacks
+
+          </a>
+        </li>
+
+        <li class="profile-dropdown">
+
+          <div class="profile-avatar" (click)="toggleProfileMenu($event)">
+
+            <img *ngIf="user?.imageUrl?.trim(); else initialsAvatar" [src]="user.imageUrl" alt="Profile"
+              class="avatar-img">
+
+            <ng-template #initialsAvatar>
+              {{ getUserInitials() }}
+            </ng-template>
+
+          </div>
+          <div class="profile-menu" *ngIf="isProfileMenuOpen">
+
+            <div class="profile-header">
+
+              <div class="profile-avatar-large">
+
+                <img *ngIf="user?.imageUrl?.trim(); else largeInitials" [src]="user.imageUrl" alt="Profile"
+                  class="avatar-large-img">
+
+                <ng-template #largeInitials>
+                  {{ getUserInitials() }}
+                </ng-template>
+
+              </div>
+              <div class="profile-details">
+
+                <h6>
+                  {{ jwtService.getUsername() }}
+                </h6>
+
+                <span>
+                  {{ jwtService.getRole() }}
+                </span>
+
+              </div>
+
+            </div>
+
+            <!-- NEW -->
+
+            <button class="profile-action" (click)="navigateToEditProfile()">
+
+              ⚙️ Edit Profile
+
+            </button>
+
+            <button class="profile-logout" (click)="logout()">
+
+              🚪 Logout
+
+            </button>
+
+          </div>
+        </li>
+
+      </ng-container>
+
+      <!-- =======================================
+           USER
+      ======================================== -->
+
+      <ng-container *ngIf="jwtService.isLoggedIn() && jwtService.isUser()">
+
+        <li>
+          <a routerLink="/" routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: true }" class="nav-link">
+
+            Home
+
+          </a>
+        </li>
+
+        <li>
+          <a routerLink="/art-supplies" routerLinkActive="active-link" class="nav-link">
+
+            Art Supplies
+
+          </a>
+        </li>
+
+        <li>
+          <a routerLink="/my-orders" routerLinkActive="active-link" class="nav-link">
+
+            My Orders
+
+          </a>
+        </li>
+
+        <!-- FEEDBACK DROPDOWN -->
+
+        <li class="dropdown" (mouseenter)="isFeedbackMenuOpen = true" (mouseleave)="isFeedbackMenuOpen = false">
+
+          <span class="nav-link dropdown-trigger">
+
+            Feedbacks ▾
+
+          </span>
+
+          <ul class="dropdown-menu-custom" *ngIf="isFeedbackMenuOpen">
+
+            <li>
+              <a routerLink="/add-feedback" routerLinkActive="active-link">
+
+                Add Feedback
+
+              </a>
+            </li>
+
+            <li>
+              <a routerLink="/my-feedback" routerLinkActive="active-link">
+
+                My Feedbacks
+
+              </a>
+            </li>
+
+          </ul>
+
+        </li>
+
+        <!-- PROFILE -->
+
+        <li class="profile-dropdown">
+
+          <div class="profile-avatar" (click)="toggleProfileMenu($event)">
+
+            <img *ngIf="user?.imageUrl?.trim(); else initialsAvatar" [src]="user.imageUrl" alt="Profile"
+              class="avatar-img">
+
+            <ng-template #initialsAvatar>
+              {{ getUserInitials() }}
+            </ng-template>
+
+          </div>
+          <div class="profile-menu" *ngIf="isProfileMenuOpen">
+
+            <div class="profile-header">
+
+              <div class="profile-avatar-large">
+
+                <img *ngIf="user?.imageUrl?.trim(); else largeInitials" [src]="user.imageUrl" alt="Profile"
+                  class="avatar-large-img">
+
+                <ng-template #largeInitials>
+                  {{ getUserInitials() }}
+                </ng-template>
+
+              </div>
+              <div class="profile-details">
+
+                <h6>
+                  {{ jwtService.getUsername() }}
+                </h6>
+
+                <span>
+                  {{ jwtService.getRole() }}
+                </span>
+
+              </div>
+
+            </div>
+
+            <!-- NEW -->
+
+            <button class="profile-action" (click)="navigateToEditProfile()">
+
+              ⚙️ Edit Profile
+
+            </button>
+
+            <button class="profile-logout" (click)="logout()">
+
+              🚪 Logout
+
+            </button>
+
+          </div>
+        </li>
+
+      </ng-container>
+
+    </ul>
+
+  </div>
+
+</nav>

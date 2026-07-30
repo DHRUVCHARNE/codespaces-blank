@@ -1,0 +1,166 @@
+<div class="feedback-container">
+
+    <div class="history-header">
+
+        <div>
+            <h2>Your Feedback</h2>
+            <p>
+                Explore, search and manage your submitted reviews.
+            </p>
+        </div>
+
+        <div class="feedback-count">
+            {{ feedbacks.length }}
+            <span>Reviews</span>
+        </div>
+
+    </div>
+
+    <!-- Stats -->
+
+    <div class="stats-row">
+
+        <div class="stat-card reviews-card">
+
+            <div class="stat-icon">
+                💬
+            </div>
+
+            <div>
+
+                <h3>{{ feedbacks.length }}</h3>
+
+                <p>Total Reviews</p>
+
+            </div>
+
+        </div>
+
+        <div class="stat-card rating-card">
+
+            <div class="stat-icon">
+                ⭐
+            </div>
+
+            <div>
+
+                <h3>{{ averageRating }}</h3>
+
+                <p>Average Rating</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Toolbar -->
+
+    <div class="toolbar">
+
+        <div class="search-box">
+            <span>🔍</span>
+
+            <input type="text" placeholder="Search your feedback..." [(ngModel)]="searchTerm" (input)="applyFilters()">
+        </div>
+
+        <select [(ngModel)]="selectedRating" (change)="applyFilters()">
+
+            <option value="all">All Ratings</option>
+            <option value="5">★★★★★</option>
+            <option value="4">★★★★☆</option>
+            <option value="3">★★★☆☆</option>
+            <option value="2">★★☆☆☆</option>
+            <option value="1">★☆☆☆☆</option>
+
+        </select>
+
+        <select [(ngModel)]="sortOption" (change)="applyFilters()">
+
+            <option value="newest">Newest First</option>
+            <option value="oldest">Oldest First</option>
+            <option value="highest">Highest Rated</option>
+            <option value="lowest">Lowest Rated</option>
+
+        </select>
+
+    </div>
+
+    <!-- Empty State -->
+
+    <div *ngIf="filteredFeedbacks.length === 0" class="empty-state">
+
+        <div class="empty-icon">💬</div>
+
+        <h3>No Feedback Found</h3>
+
+        <p>
+            No reviews match your filters. Try changing your
+            search or rating filter.
+        </p>
+
+    </div>
+
+    <!-- Cards -->
+
+    <div *ngIf="filteredFeedbacks.length > 0" class="feedback-grid">
+
+        <div *ngFor="let item of filteredFeedbacks" class="feedback-card">
+
+            <div class="card-top">
+
+                <div class="feedback-badge" [ngClass]="{
+                        'excellent': item.rating >= 4,
+                        'good': item.rating === 3,
+                        'poor': item.rating <= 2
+                    }">
+
+                    {{ getRatingLabel(item.rating) }}
+
+                </div>
+
+                <button class="delete-btn" title="Delete Feedback" (click)="deleteFeedback(item.feedbackId!)">
+
+                    🗑️
+
+                </button>
+
+            </div>
+
+            <div class="rating-stars">
+
+                <span *ngFor="let star of [1,2,3,4,5]" [class.active]="star <= item.rating">
+
+                    ★
+
+                </span>
+
+                <span class="rating-number">
+                    ({{ item.rating }}/5)
+                </span>
+
+            </div>
+
+            <div class="feedback-body">
+                {{ item.feedbackText }}
+            </div>
+
+            <div class="feedback-footer">
+
+                <span class="order-tag" *ngIf="item.orderId">
+
+                    Order #{{ item.orderId }}
+
+                </span>
+
+                <span class="date">
+                    {{ item.date | date:'mediumDate' }}
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

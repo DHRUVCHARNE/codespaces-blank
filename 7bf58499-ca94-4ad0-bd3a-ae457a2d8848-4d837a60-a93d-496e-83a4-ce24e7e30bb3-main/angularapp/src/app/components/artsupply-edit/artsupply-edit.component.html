@@ -1,0 +1,269 @@
+<div class="page-container">
+
+  <div class="art-card">
+
+    <div class="header">
+      <h2 class="card-title">🎨 Update Art Supply</h2>
+      <p class="subtitle">
+        Update the details below to update the product to inventory.
+      </p>
+    </div>
+
+    <form #supplyForm="ngForm" (ngSubmit)="onSubmit(supplyForm)" novalidate>
+
+      <!-- NAME -->
+      <div class="field">
+
+        <label>
+          Product Name <span class="required">*</span>
+        </label>
+
+        <input type="text" class="form-control" name="name" [(ngModel)]="artSupply.name" required minlength="3"
+          maxlength="50" placeholder="Enter username" pattern="^[a-zA-Z][a-zA-Z0-9_ ]{2,49}$" #name="ngModel"
+          [class.invalid-field]="name.invalid && (name.touched || supplyForm.submitted)">
+
+        <div class="field-footer">
+          <small class="hint">
+            Enter a unique product name
+          </small>
+
+          <small class="counter">
+            {{ artSupply.name?.length || 0 }}/50
+          </small>
+        </div>
+
+        <small class="error" *ngIf="name.errors?.['required'] && (name.touched || supplyForm.submitted)">
+          Product name is required.
+        </small>
+
+        <small class="error" *ngIf="name.errors?.['pattern'] && (name.touched || supplyForm.submitted)">
+          Product name must start with a letter and contain only letters, whitespace
+          numbers and _.
+        </small>
+
+        <small class="error" *ngIf="name.errors?.['minlength'] &&
+                 !name.errors?.['required'] &&
+                 !name.errors?.['pattern']">
+          Minimum 3 characters required.
+        </small>
+
+      </div>
+
+      <!-- DESCRIPTION -->
+      <div class="field">
+
+        <label>
+          Description <span class="required">*</span>
+        </label>
+
+        <textarea class="form-control description-box" name="description" [(ngModel)]="artSupply.description" required
+          minlength="10" maxlength="500" pattern=".*\S.*" #description="ngModel"
+          [class.invalid-field]="description.invalid && (description.touched || supplyForm.submitted)"></textarea>
+
+        <div class="field-footer">
+          <small class="hint">
+            Describe product features, usage and quality.
+          </small>
+
+          <small class="counter">
+            {{ artSupply.description?.length || 0 }}/500
+          </small>
+        </div>
+
+        <small class="error" *ngIf="description.errors?.['required'] &&
+                 (description.touched || supplyForm.submitted)">
+          Description is required.
+        </small>
+
+        <small class="error" *ngIf="description.errors?.['pattern'] &&
+                 (description.touched || supplyForm.submitted)">
+          Description cannot contain only spaces.
+        </small>
+
+        <small class="error" *ngIf="description.errors?.['minlength'] &&
+                 !description.errors?.['required'] &&
+                 !description.errors?.['pattern']">
+          Minimum 10 characters required.
+        </small>
+
+      </div>
+
+      <!-- CATEGORY -->
+      <div class="field">
+
+        <label>
+          Category <span class="required">*</span>
+        </label>
+
+        <select class="form-control" name="category" required [(ngModel)]="artSupply.category" #category="ngModel"
+          [class.invalid-field]="category.invalid && (category.touched || supplyForm.submitted)">
+
+          <option value="">Select Category</option>
+          <option value="Painting">Painting</option>
+          <option value="Drawing">Drawing</option>
+          <option value="Craft">Craft</option>
+          <option value="Sculpting">Sculpting</option>
+          <option value="Accessories">Accessories</option>
+
+        </select>
+
+        <small class="error" *ngIf="category.invalid && (category.touched || supplyForm.submitted)">
+          Please select a category.
+        </small>
+
+      </div>
+
+      <!-- BRAND -->
+      <div class="field">
+
+        <label>
+          Brand <span class="required">*</span>
+        </label>
+
+        <input type="text" class="form-control" name="brand" [(ngModel)]="artSupply.brand" required minlength="2"
+          maxlength="40" pattern=".*\S.*" #brand="ngModel"
+          [class.invalid-field]="brand.invalid && (brand.touched || supplyForm.submitted)">
+
+        <div class="field-footer">
+          <small class="hint">
+            Enter manufacturer or brand name
+          </small>
+
+          <small class="counter">
+            {{ artSupply.brand?.length || 0 }}/40
+          </small>
+        </div>
+
+        <small class="error" *ngIf="brand.errors?.['required'] &&
+                 (brand.touched || supplyForm.submitted)">
+          Brand is required.
+        </small>
+
+        <small class="error" *ngIf="brand.errors?.['pattern'] &&
+                 (brand.touched || supplyForm.submitted)">
+          Brand cannot contain only spaces
+        </small>
+
+        <small class="error" *ngIf="brand.errors?.['minlength'] &&
+                 !brand.errors?.['required'] &&
+                 !brand.errors?.['pattern']">
+          Minimum 2 characters required.
+        </small>
+
+      </div>
+
+      <!-- PRICE -->
+      <div class="field">
+
+        <label>
+          Price (₹) <span class="required">*</span>
+        </label>
+
+        <input type="number" class="form-control" name="price" [(ngModel)]="artSupply.price" required min="1"
+          max="10000000" #price="ngModel"
+          [class.invalid-field]="price.invalid && (price.touched || supplyForm.submitted)">
+
+        <small class="error" *ngIf="price.errors?.['required'] &&
+                 (price.touched || supplyForm.submitted)">
+          Price is required.
+        </small>
+
+        <small class="error" *ngIf="price.errors?.['min']">
+          Price must be greater than ₹0.
+        </small>
+
+      </div>
+
+      <!-- IMAGE -->
+      <div class="field">
+
+        <label>
+          Upload Image <span class="required">*</span>
+        </label>
+
+        <input type="file" class="upload-input" accept="image/*" (change)="onFileSelected($event)">
+
+        <small class="hint">
+          Supported formats: JPG, PNG, WEBP (Max 5MB)
+        </small>
+
+        <small class="error" *ngIf="!artSupply.imageUrl && supplyForm.submitted">
+          Product image is required.
+        </small>
+
+        <div *ngIf="imagePreview" class="preview-card">
+
+          <img [src]="imagePreview" alt="Image Preview">
+
+          <div class="preview-success">
+            ✅ Image uploaded successfully
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- STOCK -->
+      <div class="field">
+
+        <label>
+          Stock Count <span class="required">*</span>
+        </label>
+
+        <input type="number" class="form-control" name="stockCount" [(ngModel)]="artSupply.stockCount" required min="0"
+          max="10000" #stockCount="ngModel"
+          [class.invalid-field]="stockCount.invalid && (stockCount.touched || supplyForm.submitted)">
+
+        <small class="error" *ngIf="stockCount.errors?.['required'] &&
+                 (stockCount.touched || supplyForm.submitted)">
+          Stock count is required.
+        </small>
+
+        <small class="error" *ngIf="stockCount.errors?.['min']">
+          Stock cannot be negative.
+        </small>
+
+      </div>
+
+      <!-- GLOBAL VALIDATION -->
+      <div class="alert alert-danger" *ngIf="supplyForm.invalid && supplyForm.submitted">
+
+        ⚠ Please fix the highlighted fields before submitting.
+
+      </div>
+
+      <!-- SUCCESS MESSAGE -->
+      <div *ngIf="successMessage" class="alert alert-success">
+
+        ✅ {{ successMessage }}
+
+      </div>
+
+      <!-- ERROR MESSAGE -->
+      <div *ngIf="errorMessage" class="alert alert-danger">
+
+        ❌ {{ errorMessage }}
+
+      </div>
+
+      <!-- SUBMIT BUTTON -->
+      <button type="submit" class="submit-btn" [disabled]="supplyForm.invalid || !artSupply.imageUrl || isSubmitting">
+
+        <ng-container *ngIf="!isSubmitting">
+          ➕ Update Art Supply
+        </ng-container>
+
+        <ng-container *ngIf="isSubmitting">
+          <span class="spinner"></span>
+          Updating Product...
+        </ng-container>
+
+      </button>
+      <button type="button" class="btn btn-danger" (click)="cancel()">
+        Cancel
+      </button>
+    </form>
+
+  </div>
+
+</div>

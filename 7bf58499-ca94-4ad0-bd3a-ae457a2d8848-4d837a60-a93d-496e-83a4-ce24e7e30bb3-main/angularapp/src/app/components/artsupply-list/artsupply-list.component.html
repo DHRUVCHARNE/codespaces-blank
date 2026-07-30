@@ -1,0 +1,369 @@
+<div class="artsupply-page">
+
+    <div class="container py-4">
+  
+      <!-- Success Message -->
+      <div
+        *ngIf="successMessage"
+        class="alert alert-success custom-alert shadow-sm">
+  
+        <span class="alert-icon">✓</span>
+        {{ successMessage }}
+  
+      </div>
+  
+      <!-- Error Message -->
+      <div
+        *ngIf="errorMessage"
+        class="alert alert-danger custom-alert shadow-sm">
+  
+        <span class="alert-icon">!</span>
+        {{ errorMessage }}
+  
+      </div>
+  
+      <!-- Header / Toolbar -->
+      <div class="card toolbar-card border-0 shadow-sm mb-4">
+  
+        <div class="card-body p-4">
+  
+          <div class="row g-3 align-items-center">
+  
+            <!-- Title -->
+            <div class="col-lg-4 col-md-12">
+  
+              <div class="page-title-box">
+  
+                <div class="title-icon">
+                  🎨
+                </div>
+  
+                <div>
+  
+                  <h2 class="fw-bold mb-1">
+                    Manage Art Supplies
+                  </h2>
+  
+                  <p class="text-muted mb-0">
+                    Manage inventory, stock and supplies
+                  </p>
+  
+                </div>
+  
+              </div>
+  
+            </div>
+  
+            <!-- Update Stock -->
+            <div class="col-lg-4 col-md-6">
+  
+              <div class="stock-box">
+  
+                <label class="form-label small text-muted mb-1">
+                  Add stock quantity
+                </label>
+  
+                <div class="input-group custom-input-group">
+  
+                  <input
+                    type="number"
+                    class="form-control"
+                    placeholder="Stock Qty"
+                    [(ngModel)]="stockToAdd">
+  
+                  <button
+                    class="btn btn-primary update-btn"
+                    [disabled]="isUpdatingStock"
+                    (click)="updateAllStock()">
+  
+                    <span
+                      *ngIf="isUpdatingStock"
+                      class="spinner-border spinner-border-sm me-2">
+                    </span>
+  
+                    <span *ngIf="!isUpdatingStock">
+                      Update Stock
+                    </span>
+  
+                    <span *ngIf="isUpdatingStock">
+                      Updating...
+                    </span>
+  
+                  </button>
+  
+                </div>
+  
+              </div>
+  
+            </div>
+  
+            <!-- Search and Sort -->
+            <div class="col-lg-4 col-md-6">
+  
+              <div class="filter-box">
+  
+                <label class="form-label small text-muted mb-1">
+                  Search and sort
+                </label>
+  
+                <div class="d-flex gap-2">
+  
+                  <div class="search-wrapper flex-grow-1">
+  
+                    <span class="search-icon">
+                      🔍
+                    </span>
+  
+                    <input
+                      type="text"
+                      class="form-control search-input"
+                      placeholder="Search supplies..."
+                      (input)="searchArtSupplies($event)">
+  
+                  </div>
+  
+                  <select
+                    class="form-select sort-select"
+                    (change)="sortArtSupplies($event)">
+  
+                    <option value="name">
+                      Name
+                    </option>
+  
+                    <option value="priceAsc">
+                      Price ↑
+                    </option>
+  
+                    <option value="priceDesc">
+                      Price ↓
+                    </option>
+  
+                    <option value="stockAsc">
+                      Stock ↑
+                    </option>
+  
+                    <option value="stockDesc">
+                      Stock ↓
+                    </option>
+  
+                  </select>
+  
+                </div>
+  
+              </div>
+  
+            </div>
+  
+          </div>
+  
+        </div>
+  
+      </div>
+  
+      <!-- Skeleton Loader -->
+      <div
+        *ngIf="isLoading"
+        class="row g-4">
+  
+        <div
+          class="col-lg-4 col-md-6"
+          *ngFor="let item of [1, 2, 3, 4, 5, 6]">
+  
+          <div class="card skeleton-card border-0 h-100">
+  
+            <div class="skeleton skeleton-img"></div>
+  
+            <div class="card-body">
+  
+              <div class="d-flex gap-2 mb-3">
+  
+                <div class="skeleton skeleton-badge"></div>
+                <div class="skeleton skeleton-badge small-badge"></div>
+  
+              </div>
+  
+              <div class="skeleton skeleton-title mb-3"></div>
+  
+              <div class="skeleton skeleton-text mb-2"></div>
+              <div class="skeleton skeleton-text mb-2"></div>
+              <div class="skeleton skeleton-text short mb-4"></div>
+  
+              <div class="d-flex justify-content-between">
+  
+                <div>
+                  <div class="skeleton skeleton-label mb-2"></div>
+                  <div class="skeleton skeleton-value"></div>
+                </div>
+  
+                <div>
+                  <div class="skeleton skeleton-label mb-2"></div>
+                  <div class="skeleton skeleton-value"></div>
+                </div>
+  
+              </div>
+  
+            </div>
+  
+            <div class="card-footer bg-white border-0 d-flex justify-content-between p-3">
+  
+              <div class="skeleton skeleton-btn"></div>
+              <div class="skeleton skeleton-btn"></div>
+  
+            </div>
+  
+          </div>
+  
+        </div>
+  
+      </div>
+  
+      <!-- Art Supplies List -->
+      <div
+        class="row g-4"
+        *ngIf="!isLoading && artSupplies.length > 0">
+  
+        <div
+          class="col-lg-4 col-md-6"
+          *ngFor="let supply of artSupplies">
+  
+          <div class="card supply-card border-0 h-100">
+  
+            <!-- Image -->
+            <div class="image-wrapper">
+  
+              <img
+                [src]="supply.imageUrl"
+                (error)="supply.imageUrl='assets/home.jpg'"
+                class="card-img-top"
+                alt="Art Supply">
+  
+              <div class="image-overlay"></div>
+  
+              <span
+                class="stock-floating-badge"
+                [ngClass]="{
+                  'stock-good': supply.stockCount > 20,
+                  'stock-medium': supply.stockCount <= 20 && supply.stockCount > 5,
+                  'stock-low': supply.stockCount <= 5
+                }">
+  
+                {{ supply.stockCount }} left
+  
+              </span>
+  
+            </div>
+  
+            <!-- Card Body -->
+            <div class="card-body p-4">
+  
+              <div class="d-flex flex-wrap gap-2 mb-3">
+  
+                <span class="badge category-badge">
+                  {{ supply.category }}
+                </span>
+  
+                <span class="badge brand-badge">
+                  {{ supply.brand }}
+                </span>
+  
+              </div>
+  
+              <h5 class="supply-title">
+                {{ supply.name }}
+              </h5>
+  
+              <p class="supply-description">
+                {{ supply.description }}
+              </p>
+  
+              <div class="supply-info-box">
+  
+                <div class="info-item">
+  
+                  <span class="info-label">
+                    In Stock
+                  </span>
+  
+                  <span
+                    class="info-value"
+                    [ngClass]="{
+                      'text-success': supply.stockCount > 20,
+                      'text-warning': supply.stockCount <= 20 && supply.stockCount > 5,
+                      'text-danger': supply.stockCount <= 5
+                    }">
+  
+                    {{ supply.stockCount }}
+  
+                  </span>
+  
+                </div>
+  
+                <div class="info-item text-end">
+  
+                  <span class="info-label">
+                    Price
+                  </span>
+  
+                  <span class="price-value">
+                    ₹{{ supply.price }}
+                  </span>
+  
+                </div>
+  
+              </div>
+  
+            </div>
+  
+            <!-- Card Footer -->
+            <div class="card-footer bg-white border-0 p-4 pt-0">
+  
+              <div class="d-flex gap-2">
+  
+                <button
+                  class="btn btn-outline-primary flex-fill action-btn"
+                  (click)="editArtSupply(supply.id)">
+  
+                  Edit
+  
+                </button>
+  
+                <button
+                  class="btn btn-outline-danger flex-fill action-btn"
+                  (click)="deleteArtSupply(supply.id)">
+  
+                  Delete
+  
+                </button>
+  
+              </div>
+  
+            </div>
+  
+          </div>
+  
+        </div>
+  
+      </div>
+  
+      <!-- Empty State -->
+      <div
+        *ngIf="!isLoading && artSupplies.length === 0"
+        class="empty-state">
+  
+        <div class="empty-icon">
+          🎨
+        </div>
+  
+        <h3 class="fw-bold">
+          No Art Supplies Found
+        </h3>
+  
+        <p class="text-muted">
+          Try changing your search keywords or check again later.
+        </p>
+  
+      </div>
+  
+    </div>
+  
+  </div>

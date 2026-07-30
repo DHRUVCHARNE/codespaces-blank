@@ -1,0 +1,156 @@
+.feedback-card {
+  background: #ffffff;
+  border-radius: 24px;
+  border: none;
+  box-shadow: 0 10px 35px rgba(0,0,0,0.08);
+}
+
+.feedback-card h2 {
+  color: #163b63;
+  font-weight: 700;
+}
+
+.subtitle {
+  color: #7a8ca5;
+}
+
+.form-control,
+.form-select {
+  border: 2px solid #edf2f7;
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #4da6ff;
+  box-shadow: 0 0 0 4px rgba(77,166,255,.15);
+}
+
+.star-rating {
+  display: flex;
+  gap: 8px;
+}
+
+.star-rating {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.star {
+  font-size: 2.5rem;
+  color: #dcdcdc;
+  cursor: pointer;
+  transition: all .25s ease;
+  user-select: none;
+}
+
+.star:hover {
+  transform: scale(1.15);
+}
+
+.star.active {
+  color: #ffc107;
+  text-shadow: 0 0 12px rgba(255,193,7,.5);
+}
+
+.rating-text {
+  margin-top: 8px;
+  font-weight: 600;
+  color: #163b63;
+}
+.suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.chip {
+  border: none;
+  background: #eef6ff;
+  color: #2a6fb0;
+  padding: 8px 14px;
+  border-radius: 30px;
+  transition: .2s;
+}
+
+.chip:hover {
+  background: #d9ecff;
+}
+
+.submit-btn {
+  background: linear-gradient(
+    135deg,
+    #4da6ff,
+    #66d1ff
+  );
+  border: none;
+  border-radius: 12px;
+  padding: 12px;
+  font-weight: 600;
+}
+
+.submit-btn:hover {
+  transform: translateY(-2px);
+}
+
+.success-popup {
+  margin-top: 20px;
+  animation: fadeIn .4s ease;
+}
+
+.success-icon {
+  width: 70px;
+  height: 70px;
+  margin: auto;
+  border-radius: 50%;
+  background: #d4edda;
+  color: #198754;
+  font-size: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.empty-state i {
+  font-size: 4rem;
+  color: #4da6ff;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* added for feedback rating */
+
+.rating-stars {
+  margin-bottom: 10px;
+}
+
+.rating-stars span {
+  font-size: 20px;
+  color: #d6d6d6;
+}
+
+.rating-stars span.active {
+  color: #ffc107;
+}
+
+.rating-number {
+  margin-left: 8px;
+  font-size: 14px;
+  color: #666;
+}

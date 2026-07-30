@@ -1,0 +1,95 @@
+<section class="hero-section">
+
+  <div class="hero-bg"></div>
+
+  <div class="container">
+
+    <div class="row align-items-center hero-row">
+
+      <!-- LEFT CONTENT -->
+
+      <div class="col-lg-6 hero-content">
+
+        <h1 class="hero-title">
+          Unleash Your
+          <span>Creativity</span>
+          <br>
+          With World-Class
+          Art Supplies
+        </h1>
+
+        <p class="hero-description">
+          Discover professional-grade paints, brushes, canvases and creative
+          tools trusted by artists worldwide. Everything you need to transform
+          imagination into masterpieces.
+        </p>
+
+        <div class="hero-actions">
+
+          <a
+            routerLink="/art-supplies"
+            class="btn btn-shop">
+            Shop Collection
+          </a>
+
+          <a
+            routerLink="/register"
+            class="btn btn-start">
+            Get Started
+          </a>
+
+        </div>
+
+        <div class="hero-stats">
+
+          <div class="stat-card">
+            <h4>10K+</h4>
+            <span>Artists</span>
+          </div>
+
+          <div class="stat-card">
+            <h4>500+</h4>
+            <span>Products</span>
+          </div>
+
+          <div class="stat-card">
+            <h4>4.9★</h4>
+            <span>Rating</span>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- RIGHT COVER FLOW GALLERY -->
+
+      <div class="col-lg-6">
+
+        <div class="carousel-container">
+
+          <div
+            *ngFor="let image of images; let i = index"
+            class="carousel-card"
+            [ngClass]="{
+              'center': getPosition(i) === 0,
+              'left-1': getPosition(i) === -1,
+              'left-2': getPosition(i) === -2,
+              'right-1': getPosition(i) === 1,
+              'right-2': getPosition(i) === 2
+            }">
+
+            <img
+              [src]="image"
+              alt="Art Supply">
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>

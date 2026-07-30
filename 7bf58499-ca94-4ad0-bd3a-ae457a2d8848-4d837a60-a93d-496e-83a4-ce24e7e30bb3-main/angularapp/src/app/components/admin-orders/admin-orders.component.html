@@ -1,0 +1,299 @@
+<div class="page-bg">
+
+    <div class="container-fluid px-lg-4 py-4">
+  
+      <!-- HEADER -->
+  
+      <div class="page-header">
+  
+        <div>
+          <div class="header-tag">
+            <i class="bi bi-lightning-charge-fill"></i>
+            Admin Dashboard
+          </div>
+  
+          <h1 class="page-title">
+            Manage Orders
+          </h1>
+  
+          <p class="page-subtitle">
+            Monitor, update and track all customer orders.
+          </p>
+        </div>
+  
+        <button
+          class="btn refresh-btn"
+          (click)="loadOrders()">
+  
+          <i class="bi bi-arrow-clockwise"></i>
+          Refresh
+        </button>
+  
+      </div>
+  
+      <!-- STATS -->
+  
+      <div class="stats-grid">
+  
+        <div class="stat-card">
+          <div class="stat-icon primary">
+            <i class="bi bi-bag-check"></i>
+          </div>
+  
+          <div>
+            <h3>{{ totalOrders }}</h3>
+            <span>Total Orders</span>
+          </div>
+        </div>
+  
+        <div class="stat-card">
+          <div class="stat-icon success">
+            <i class="bi bi-currency-rupee"></i>
+          </div>
+  
+          <div>
+            <h3>₹{{ totalRevenue | number }}</h3>
+            <span>Total Revenue</span>
+          </div>
+        </div>
+  
+        <div class="stat-card">
+          <div class="stat-icon warning">
+            <i class="bi bi-clock-history"></i>
+          </div>
+  
+          <div>
+            <h3>{{ pendingOrders }}</h3>
+            <span>Pending Orders</span>
+          </div>
+        </div>
+  
+      </div>
+  
+      <!-- FILTERS -->
+  
+      <div class="filter-card">
+  
+        <div class="search-box">
+  
+          <i class="bi bi-search"></i>
+  
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Search by Order Id, Email or Username..."
+            [(ngModel)]="searchTerm"
+            (input)="applyFilters()">
+  
+        </div>
+  
+        <select
+          class="form-select status-filter"
+          [(ngModel)]="selectedStatus"
+          (change)="applyFilters()">
+  
+          <option value="All">All Statuses</option>
+  
+          <option
+            *ngFor="let status of statuses"
+            [value]="status">
+  
+            {{ status }}
+  
+          </option>
+  
+        </select>
+  
+      </div>
+  
+      <!-- LOADING -->
+  
+      <div
+        *ngIf="loading"
+        class="loading-card">
+  
+        <div class="spinner-border text-primary"></div>
+  
+        <p class="mt-3">
+          Loading Orders...
+        </p>
+  
+      </div>
+  
+      <!-- EMPTY -->
+  
+      <div
+        *ngIf="!loading && filteredOrders.length === 0"
+        class="empty-card">
+  
+        <i class="bi bi-inbox"></i>
+  
+        <h4>No Orders Found</h4>
+  
+        <p>
+          Try adjusting your filters.
+        </p>
+  
+      </div>
+  
+      <!-- ORDERS GRID -->
+  
+      <div
+        class="orders-grid"
+        *ngIf="!loading && filteredOrders.length">
+  
+        <div
+          *ngFor="let order of filteredOrders; trackBy: trackByOrderId"
+          class="order-card">
+  
+          <div class="card-body">
+  
+            <div class="order-header">
+  
+              <div>
+                <h5>
+                  Order #{{ order.id }}
+                </h5>
+  
+                <small>
+                  {{ order.orderDate | date:'medium' }}
+                </small>
+              </div>
+  
+              <span
+                class="status-badge"
+                [ngClass]="getStatusClass(order?.status ?? '')">
+  
+                {{ order.status }}
+  
+              </span>
+  
+            </div>
+  
+            <div class="customer-section">
+  
+              <div class="section-title">
+                <i class="bi bi-person-circle"></i>
+                Customer Details
+              </div>
+  
+              <div class="customer-grid">
+  
+                <div>
+                  <label>Name</label>
+                  <p>{{ order.user?.username }}</p>
+                </div>
+  
+                <div>
+                  <label>Email</label>
+                  <p>{{ order.user?.email }}</p>
+                </div>
+  
+                <div>
+                  <label>Phone</label>
+                  <p>{{ order.user?.mobileNumber }}</p>
+                </div>
+  
+              </div>
+  
+            </div>
+  
+            <div class="items-section">
+  
+              <div class="section-title">
+                <i class="bi bi-box-seam"></i>
+                Ordered Items
+              </div>
+  
+              <div
+                *ngFor="let item of order.orderItems"
+                class="order-item">
+  
+                <img
+                  [src]="item.artSupply?.imageUrl"
+                  [alt]="item.artSupply?.name">
+  
+                <div class="item-details">
+  
+                  <h6>
+                    {{ item.artSupply?.name }}
+                  </h6>
+  
+                  <p>
+                    {{ item.artSupply?.description }}
+                  </p>
+  
+                  <small>
+                    Qty:
+                    <strong>{{ item.quantity }}</strong>
+                  </small>
+  
+                </div>
+  
+                <div class="item-price">
+                  ₹{{ item.price }}
+                </div>
+  
+              </div>
+  
+            </div>
+  
+            <div class="total-section">
+  
+              <span>Total Amount</span>
+  
+              <h4>
+                ₹{{ order.totalAmount | number:'1.2-2' }}
+              </h4>
+  
+            </div>
+  
+            <div class="status-update-box">
+  
+              <select
+                class="form-select"
+                [(ngModel)]="order.status">
+  
+                <option
+                  *ngFor="let status of statuses"
+                  [value]="status">
+  
+                  {{ status }}
+  
+                </option>
+  
+              </select>
+  
+              <button
+                class="btn btn-primary"
+                [disabled]="updatingOrderId === order.id"
+                (click)="changeStatus(order)">
+  
+                <span *ngIf="updatingOrderId !== order.id">
+                  <i class="bi bi-check-circle"></i>
+                  Save
+                </span>
+  
+                <span *ngIf="updatingOrderId === order.id">
+  
+                  <span
+                    class="spinner-border spinner-border-sm me-2">
+                  </span>
+  
+                  Saving...
+  
+                </span>
+  
+              </button>
+  
+            </div>
+  
+          </div>
+  
+        </div>
+  
+      </div>
+  
+    </div>
+  
+  </div>
